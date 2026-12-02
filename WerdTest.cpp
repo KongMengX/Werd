@@ -14,8 +14,55 @@ class WerdTest : public ::testing::Test
 		virtual void TearDown(){} //clean up after each test, (before destructor)
 };
 
-// Example "smoke test" (can be deleted)
-TEST(WerdTest, smoke_test) {
+// Guess() Tests
+TEST(WerdTest, correctGuess_test) {
   Werd game("Secret");
   ASSERT_EQ( true, game.guess("Secret") );
+}
+
+TEST(WerdTest, failCaseGuess_test) {
+    Werd game("Secret");
+    ASSERT_EQ( false, game.guess("seCret") );
+}
+
+TEST(WerdTest, failLengthGuess_Test) {
+    Werd game("Secret");
+    ASSERT_EQ( false, game.guess("Secrett") );
+}
+
+// distance() tests
+TEST(WerdTest, correctDistance_test) {
+    Werd game("Secret");
+    ASSERT_EQ( 0, game.distance("Secret") );
+}
+
+TEST(WerdTest, failWordDistance_test) {
+    Werd game("Secret");
+    ASSERT_EQ( 1, game.distance("Tecret") );
+}
+
+TEST(WerdTest, failLongDistance_test) {
+    Werd game("Secret");
+    ASSERT_EQ( 6, game.distance("Secrett") );
+}
+TEST(WerdTest, failShortDistance_test) {
+    Werd game("Secret");
+    ASSERT_EQ( 6, game.distance("Secre") );
+}
+
+TEST(WerdTest, failCaseDistance_test) {
+    Werd game("Secret");
+    ASSERT_EQ( 3, game.distance("secrET") );
+}
+
+// guesses() tests
+TEST(WerdTest, noGuess_test) {
+    Werd game("Secret");
+    ASSERT_EQ( 0, game.guesses() );
+}
+
+TEST(WerdTest, oneGuess_test) {
+    Werd game("Secret");
+    game.guess("Tecret");
+    ASSERT_EQ( 1, game.guesses() );
 }
